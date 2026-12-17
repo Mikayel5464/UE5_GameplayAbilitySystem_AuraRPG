@@ -23,7 +23,11 @@ void AAuraPlayerController::CursorTrace()
 {
 	FHitResult CursorHit;
 	GetHitResultUnderCursor(ECC_Visibility, false, CursorHit);
-	if (!CursorHit.bBlockingHit) return;
+	
+	if (!CursorHit.bBlockingHit)
+	{
+		return;
+	}
 	
 	LastActor = ThisActor;
 	ThisActor = CursorHit.GetActor();
